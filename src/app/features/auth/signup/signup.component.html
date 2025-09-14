@@ -1,0 +1,42 @@
+<div class="flex min-h-screen items-center justify-center bg-gray-100">
+  
+  <div class="w-full max-w-md rounded-lg bg-white p-8 shadow-lg">
+    
+    <h2 class="mb-6 text-center text-3xl font-bold text-gray-800">Create Account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+      
+      <div class="mb-4">
+        <label for="name" class="mb-2 block text-sm font-medium text-gray-600">Full Name</label>
+        <input 
+          id="name"
+          type="text" 
+          formControlName="name"
+          class="w-full rounded-md border border-gray-300 p-3 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          placeholder="e.g., Ada Lovelace"
+        >
+      </div>
+
+      <div *ngIf="errorMessage" class="mb-4 rounded-md bg-red-100 p-3 text-sm text-red-700">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        [disabled]="signupForm.invalid"
+        class="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white shadow-md transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Sign Up
+      </button>
+
+    </form>
+
+    <div class="mt-6 text-center">
+      <p class="text-sm text-gray-600">
+        Already have an account? 
+        <a routerLink="/login" class="font-medium text-blue-600 hover:underline">Log In</a>
+      </p>
+    </div>
+
+  </div>
+</div>

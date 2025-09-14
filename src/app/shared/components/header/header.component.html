@@ -1,0 +1,19 @@
+<nav class="bg-gray-800 p-4 text-white shadow-md">
+  <div class="container mx-auto flex items-center justify-between">
+    
+    <a routerLink="/" class="text-xl font-bold tracking-wider">
+      CollabLearn
+    </a>
+
+    <div *ngIf="authService.currentUser$ | async as user" class="flex items-center">
+      <span class="mr-4">Welcome, {{ user.name }}</span>
+      <button 
+        (click)="logout()"
+        class="rounded bg-red-600 px-3 py-1 text-sm font-semibold transition-colors hover:bg-red-700"
+      >
+        Logout
+      </button>
+    </div>
+
+  </div>
+</nav>
